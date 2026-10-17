@@ -55,7 +55,7 @@ try:
  req=urllib.request.Request(base+'/storage/v1/object/recipe-media',data=json.dumps({'prefixes':[path]}).encode(),method='DELETE',headers={'apikey':admin,'Authorization':'Bearer '+admin,'Content-Type':'application/json'})
  with urllib.request.urlopen(req) as response: assert response.status==200
  print('PASS: owner write, unrelated isolation, email-bound acceptance, recipient read-only, private messages, revocation')
- 
+
 except:
  raise
 finally:
