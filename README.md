@@ -33,7 +33,7 @@ The fixed recipe/cooking layout uses an adaptive scrolling fallback when content
 ## Connected cloud features
 
 - Separate Moro Supabase project (`fwvkibymioaqxjzrbugp`) in the framewise Free organization. No Sidequest project changes.
-- Email magic-link/code sessions. Apple’s App ID and native entitlement are registered, and the Apple provider is enabled for `com.moro.recipes`. Real Apple sign-in still requires testing with an Apple account on a signed device. Google’s dedicated web OAuth client is connected to Supabase with only the Moro auth callback. Google consent remains External / Testing, with `david@framewisehealth.com` as a test user. Maestro verified the native Google button opens Google’s sign-in page; a human sign-in and callback still need verification. The default Supabase mail service has delivery/rate restrictions; configure a production sender before launch.
+- Email magic-link/code sessions. Apple’s App ID and native entitlement are registered, and the Apple provider is enabled for `com.moro.recipes`. Real Apple sign-in still requires testing with an Apple account on a signed device. Google’s dedicated web OAuth client is connected to Supabase with only the Moro auth callback. Google consent remains External / Testing, with `david@framewisehealth.com` as a test user. Basic identity-only sign-in is exempt from Google’s test-user allowlist requirement, so other Google accounts can also sign in. Maestro verified the native Google button opens Google’s sign-in page; a human sign-in and callback still need verification. The default Supabase mail service has delivery/rate restrictions; configure a production sender before launch.
 - Explicit private cloud cookbook upload from recipe review. Gift creation also uploads the owner’s recipe, scans and notes. Local editing is preserved; refresh downloads new/shared recipes rather than overwriting owned local edits. This is manual backup, not conflict-resolving sync between editing devices.
 - Email-bound or first-recipient gift links, seven-day acceptance window, private text/audio greeting, recipient read-only recipes, owner revocation. `moro://gift?token=…` requires the app installed; universal links/web fallback are future work.
 - Recipe conversations with authenticated sending, photos on thank-you messages, ten-second refresh while open, and explicit retry for locally saved unsent messages. These are recipe participant conversations, not one-to-one private DMs.
@@ -46,7 +46,7 @@ Cloud project: `moro-recipes-20261017`; region `us-central1`. Import endpoint: `
 
 ## Still needed before release
 
-- Test Google and native Apple sign-in end to end on a real device. Add team test users before testing their accounts; complete branding and publishing before a public release.
+- Test Google and native Apple sign-in end to end on a real device. Complete branding and publishing before a public release.
 - Designer’s seven actual cooking animation exports. Player integration exists; the instruction graphics are still marked placeholders.
 - Real-device scanner, microphone and audio interruption testing; handwritten multilingual fixtures beyond the printed OCR fixture.
 - Production mail sender, app privacy/account deletion flows, push notifications, background timer alerts, complete interface localization and universal invitation links.
