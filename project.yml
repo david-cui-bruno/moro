@@ -1,0 +1,52 @@
+name: Moro
+options:
+  bundleIdPrefix: com.moro
+  deploymentTarget:
+    iOS: '18.0'
+settings:
+  base:
+    SWIFT_VERSION: '6.0'
+    TARGETED_DEVICE_FAMILY: '1'
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: R45248279P
+packages:
+  Lottie:
+    url: https://github.com/airbnb/lottie-ios.git
+    from: 4.6.1
+targets:
+  Moro:
+    type: application
+    platform: iOS
+    sources: [Moro]
+    dependencies:
+      - package: Lottie
+        product: Lottie
+    info:
+      path: Moro/Info.plist
+      properties:
+        CFBundleDisplayName: Moro
+        UILaunchScreen: {}
+        UIAppFonts: [YoungSerif-Regular.ttf]
+        NSCameraUsageDescription: Scan a family recipe or photograph the dish you cooked.
+        NSMicrophoneUsageDescription: Record a personal greeting or a recipe note.
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.moro.recipes
+        GENERATE_INFOPLIST_FILE: false
+  MoroTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [MoroTests]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: Moro
+schemes:
+  Moro:
+    build:
+      targets:
+        Moro: all
+    test:
+      targets: [MoroTests]

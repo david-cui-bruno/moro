@@ -1,0 +1,23 @@
+appId: com.moro.recipes
+name: Bilingual photo OCR and persistent draft
+---
+- launchApp
+- addMedia:
+    - fixtures/printed-recipe.png
+- tapOn:
+    id: add-recipe
+- tapOn:
+    id: import-photos
+- tapOn:
+    id: PXGGridLayout-Info
+    index: 0
+- tapOn: Done
+- assertVisible: Review recipe
+- copyTextFrom:
+    id: source-text
+- assertTrue: ${maestro.copiedText.includes('Tomato eggs') && maestro.copiedText.includes('番茄炒蛋')}
+- tapOn: Keep draft
+- tapOn: Close
+- assertVisible: Drafts
+- launchApp
+- assertVisible: Drafts

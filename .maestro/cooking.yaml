@@ -1,0 +1,39 @@
+appId: com.moro.recipes
+name: Recipe sections, cooking timer, and local thank-you
+---
+- launchApp
+- tapOn: "From Mom, Tomato eggs & rice, 25 min · 2 servings"
+- tapOn: Ingredients
+- assertVisible: "Rice · 1 cup dry"
+- tapOn: Tools
+- assertVisible: "Rice cooker, pot & measuring cup"
+- tapOn:
+    id: start-cooking
+- assertVisible: Start the rice
+- repeat:
+    times: 3
+    commands:
+      - tapOn:
+          id: next-step
+- assertVisible: Softly scramble
+- tapOn:
+    id: cooking-timer
+- assertVisible: Pause timer
+- tapOn:
+    id: cooking-timer
+- assertVisible: Start timer
+- repeat:
+    times: 3
+    commands:
+      - tapOn:
+          id: next-step
+- assertVisible: Spoon over rice
+- tapOn:
+    id: next-step
+- assertVisible: Keep thank-you
+- tapOn: Say thanks to Mom…
+- inputText: Made it tonight!
+- tapOn: Done
+- tapOn: Keep thank-you
+- assertVisible:
+    id: start-cooking
