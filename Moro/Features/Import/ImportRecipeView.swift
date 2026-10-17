@@ -6,6 +6,7 @@ import VisionKit
 struct ImportRecipeView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(CloudStore.self) private var cloud
     @State private var photos: [PhotosPickerItem] = []
     @State private var scanning = false
     @State private var busy = false
@@ -49,6 +50,8 @@ struct ImportRecipeView: View {
     private func createBlank() { createDraft(text: "", images: []) }
     private func createDraft(text: String, images: [Data]) {
         let recipe = Recipe(title: "Untitled recipe", originalText: text, sourceImages: images, isDraft: true)
+        recipe.cloudAccountID = cloud.userID?.uuidString
+        recipe.cloudOwnerID = cloud.userID?.uuidString
         context.insert(recipe)
         do { try context.save(); draft = recipe } catch { self.error = error.localizedDescription }
     }

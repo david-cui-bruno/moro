@@ -6,6 +6,9 @@ struct ProfileView: View {
     @Environment(\.modelContext) private var context
     @State private var account = false
     @State private var syncing = false
+    private var activeGifts: [RecipeGift] {
+        cloud.gifts.filter { $0.sender_id == cloud.userID && $0.revoked_at == nil }
+    }
     var body: some View {
         NavigationStack {
             List {
@@ -18,9 +21,9 @@ struct ProfileView: View {
                         }.disabled(syncing)
                     }
                 }
-                if !cloud.gifts.isEmpty {
+                if !activeGifts.isEmpty {
                     Section("Recipe invitations") {
-                        ForEach(cloud.gifts.filter { $0.sender_id == cloud.userID }) { gift in
+                        ForEach(activeGifts) { gift in
                             VStack(alignment: .leading) {
                                 Text(gift.recipient_email ?? "Invitation link")
                                 Button("Revoke access", role: .destructive) { Task { do { try await cloud.revoke(gift) } catch { cloud.error = error.localizedDescription } } }

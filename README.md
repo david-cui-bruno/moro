@@ -65,3 +65,22 @@ Live backend checks: `node --test server/index.test.mjs` (six checks), `python3 
 Moro guidelines: https://www.figma.com/design/erBNyvjDY4X06gPxPwWnOM/MORO-brand-guidelines?node-id=3-2
 
 The seal is exported from the supplied board. The paper food illustration is an existing AI-generated prototype asset. Young Serif is supplied under the SIL Open Font License; see `Moro/Resources/FONT-LICENSE.txt`. The current app icon is a temporary adaptation of the seal and needs the designer’s final app-icon export before distribution.
+
+## Recipe flow verification — October 17, 2026
+
+The native flow was exercised with separate disposable sender and recipient accounts on the test simulator, using live Moro Supabase and Vertex services:
+
+- Typed recipe → AI organization → explicit cloud save, with original text and four cooking steps verified in the database.
+- Real app-generated, email-bound gift link → recipient sign-in → acceptance → envelope/message → read-only recipe.
+- Cooking next/previous through all imported steps → library photo attachment → one private thank-you → sender sees the message and downloaded photo.
+- Sample cooking timer start/pause, navigation reset, and exit.
+- Owner revocation, refreshing the invitation list, and recipient refresh removing the cached shared recipe.
+- English/Chinese printed-photo OCR, original-source retention, and draft persistence after relaunch. New signed-in drafts retain their creating account scope.
+
+Fixes found through these runs: independent keyboard focus per field, keyboard dismissal in account/gift forms, distinct identities for draft and saved cookbook rows, stable card accessibility labels, clear AI/cloud-save completion states, a Copy invitation link fallback, account scope on new unsynced recipes, and keeping revoked invitations out of the active list. Gift fields are locked once their link is created so the displayed recipient cannot diverge from the actual invitation.
+
+The dedicated test device is the existing `Sidequest UI Tests` simulator; the main simulator is separate. `scripts/run_maestro.py` starts a fresh CLI process pinned to that test device and redacts credential input/link tokens from its output. Override the local UDID with `MORO_TEST_DEVICE` when needed. A long-lived Maestro MCP driver can stay bound to an earlier simulator; verify device targeting before using multiple simulators.
+
+Reusable flows are in `.maestro/manual-create.yaml`, `.maestro/cloud-import.yaml`, `.maestro/recipient-cook.yaml`, `.maestro/cooking-timer.yaml`, and `.maestro/import.yaml`. The recipient flow requires an accepted disposable gift and the test greeting described in the flow. `scripts/prepare_native_smoke.py` prepares isolated login fixtures without sending email; `scripts/flow_test_api.py` verifies recipe, invitation-link and receipt evidence. Provisioning credentials and live invitation tokens remain in ignored `.secrets/` files. `scripts/cleanup_smoke.py` removes only reserved `@example.invalid` test identities and their recipe graphs/media.
+
+The simulator run does not validate a physical camera/microphone, background timer alerts, arbitrary messy handwriting, or the designer’s final cooking animations. Those animations remain explicit placeholders.

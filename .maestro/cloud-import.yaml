@@ -3,6 +3,7 @@ name: Signed-in cloud recipe organization
 # Requires a signed-in synthetic account. Uses only synthetic recipe text.
 ---
 - launchApp
+- tapOn: Cookbook
 - tapOn:
     id: add-recipe
 - tapOn:
@@ -16,16 +17,14 @@ name: Signed-in cloud recipe organization
     direction: DOWN
 - tapOn: Organize recipe
 - extendedWaitUntil:
-    visible:
-      id: save-recipe
-      enabled: true
+    visible: Organize again
     timeout: 120000
 - scrollUntilVisible:
     element: Save to your cloud cookbook
     direction: DOWN
 - tapOn: Save to your cloud cookbook
 - extendedWaitUntil:
-    visible: Save to your cloud cookbook
+    visible: Saved to cloud
     timeout: 15000
 - tapOn:
     id: save-recipe

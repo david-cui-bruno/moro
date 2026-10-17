@@ -1,0 +1,43 @@
+appId: com.moro.recipes
+name: Create recipe without losing field focus or showing a draft row
+# Use a unique TITLE for each regression run.
+env:
+  TITLE: Moro field regression
+---
+- launchApp
+- tapOn: Cookbook
+- tapOn:
+    id: add-recipe
+- tapOn:
+    id: type-recipe
+- tapOn:
+    id: recipe-title
+- eraseText
+- inputText: ${TITLE}
+- tapOn: Done
+- scrollUntilVisible:
+    element:
+      id: recipe-ingredients
+    direction: DOWN
+- tapOn:
+    id: recipe-ingredients
+- inputText: 3 eggs
+- tapOn: Done
+- scrollUntilVisible:
+    element:
+      id: recipe-method
+    direction: DOWN
+- tapOn:
+    id: recipe-method
+- inputText: Beat the eggs, then cook for 30 seconds.
+- tapOn: Done
+- tapOn:
+    id: save-recipe
+- assertVisible: All recipes
+- scrollUntilVisible:
+    element: From You, ${TITLE}
+    direction: DOWN
+- tapOn: From You, ${TITLE}
+- assertVisible: Gift recipe
+- tapOn: Ingredients
+- assertVisible: 3 eggs

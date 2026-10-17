@@ -1,0 +1,28 @@
+appId: com.moro.recipes
+name: Timer pause, navigation reset, and cooking exit
+---
+- launchApp
+- tapOn: Cookbook
+- tapOn: From Mom, Tomato eggs & rice, 25 min · 2 servings
+- tapOn:
+    id: start-cooking
+- repeat:
+    times: 3
+    commands:
+      - tapOn:
+          id: next-step
+- assertVisible: Softly scramble
+- tapOn:
+    id: cooking-timer
+- assertVisible: Pause timer
+- tapOn:
+    id: cooking-timer
+- assertVisible: Start timer
+- tapOn: Previous
+- assertVisible: Beat the eggs
+- tapOn:
+    id: next-step
+- assertVisible: Start timer
+- tapOn: Leave cooking
+- assertVisible:
+    id: start-cooking

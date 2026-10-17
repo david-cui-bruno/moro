@@ -1,0 +1,54 @@
+appId: com.moro.recipes
+name: Open a real gift, cook the received recipe, and send a thank-you photo
+# Run after a disposable recipient has accepted the UI-generated gift link.
+env:
+  RECIPE_CARD: From You, Tomato eggs
+  STEP_COUNT: 4
+---
+- addMedia:
+    - fixtures/printed-recipe.png
+- tapOn: Inbox
+- tapOn: A recipe for you
+- tapOn: Open your gift
+- assertVisible: Flow test gift - enjoy your recipe!
+- tapOn: Back to inbox
+- tapOn: Cookbook
+- scrollUntilVisible:
+    element: ${RECIPE_CARD}
+    direction: DOWN
+- tapOn: ${RECIPE_CARD}
+- assertNotVisible: Edit recipe
+- assertNotVisible: Gift recipe
+- tapOn: Ingredients
+- assertVisible: 3 eggs
+- tapOn:
+    id: start-cooking
+- assertVisible: Step 1
+- tapOn:
+    id: next-step
+- tapOn: Previous
+- assertVisible: Step 1
+- repeat:
+    times: ${STEP_COUNT}
+    commands:
+      - tapOn:
+          id: next-step
+- assertVisible: Send thank-you
+- tapOn: Add your photo
+- tapOn:
+    id: PXGGridLayout-Info
+    index: 0
+- extendedWaitUntil:
+    visible: Share your photo
+    timeout: 10000
+- tapOn: Say thanks to You…
+- inputText: 'Flow test: made it, thank you!'
+- tapOn: Done
+- tapOn: Send thank-you
+- extendedWaitUntil:
+    visible:
+      id: start-cooking
+    timeout: 15000
+- tapOn: Ask You about this recipe
+- assertVisible: 'Flow test: made it, thank you!'
+- assertVisible: Sent

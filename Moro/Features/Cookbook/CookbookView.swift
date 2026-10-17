@@ -10,6 +10,9 @@ struct CookbookView: View {
     var matching: [Recipe] {
         recipes.filter { ($0.cloudAccountID == nil || $0.cloudAccountID == cloud.userID?.uuidString) && !$0.isDraft && (search.isEmpty || $0.title.localizedStandardContains(search)) }
     }
+    private var drafts: [Recipe] {
+        recipes.filter { $0.isDraft && ($0.cloudAccountID == nil || $0.cloudAccountID == cloud.userID?.uuidString) }
+    }
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -24,12 +27,13 @@ struct CookbookView: View {
                     .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(MoroTheme.ink.opacity(0.15)))
                     .padding(.horizontal, 24)
                     Text("All recipes").font(.subheadline.weight(.semibold)).padding(.horizontal, 24)
-                    ForEach(matching) { recipe in
+                    ForEach(matching.map { CookbookEntry(recipe: $0, draft: false) }) { entry in
+                        let recipe = entry.recipe
                         NavigationLink(value: recipe.id) { RecipeCardView(recipe: recipe) }
                             .buttonStyle(.plain)
                     }
                     if matching.isEmpty { ContentUnavailableView.search(text: search) }
-                    if let sample = recipes.first(where: \.isSample) {
+                    if let sample = recipes.first(where: { $0.isSample && ($0.cloudAccountID == nil || $0.cloudAccountID == cloud.userID?.uuidString) }) {
                         Button { showGift = true } label: {
                             Label("Mom sent you something", systemImage: "envelope")
                                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -37,9 +41,10 @@ struct CookbookView: View {
                         }
                         .fullScreenCover(isPresented: $showGift) { GiftView(recipe: sample) }
                     }
-                    if recipes.contains(where: \.isDraft) {
+                    if !drafts.isEmpty {
                         Text("Drafts").font(.headline).padding(.horizontal, 24)
-                        ForEach(recipes.filter { $0.isDraft && ($0.cloudAccountID == nil || $0.cloudAccountID == cloud.userID?.uuidString) }) { draft in
+                        ForEach(drafts.map { CookbookEntry(recipe: $0, draft: true) }) { entry in
+                            let draft = entry.recipe
                             NavigationLink(value: draft.id) { Label(draft.title, systemImage: "doc.text").padding(.horizontal, 24) }
                         }
                     }

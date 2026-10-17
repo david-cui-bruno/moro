@@ -16,6 +16,7 @@ struct RecipeCardView: View {
                 if recipe.isSample { Text("25 min · 2 servings").font(.subheadline).foregroundStyle(MoroTheme.muted) }
             }.padding(24).frame(maxWidth: .infinity, alignment: .leading).background(.white.opacity(0.25))
         }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(recipe.isSample ? "From \(recipe.author), \(recipe.title), 25 min · 2 servings" : "From \(recipe.author), \(recipe.title)")
     }
 }
