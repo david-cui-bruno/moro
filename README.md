@@ -33,7 +33,7 @@ The fixed recipe/cooking layout uses an adaptive scrolling fallback when content
 ## Connected cloud features
 
 - Separate Moro Supabase project (`fwvkibymioaqxjzrbugp`) in the framewise Free organization. No Sidequest project changes.
-- Email magic-link/code sessions. Google/Apple UI and callback handling are implemented, but providers stay hidden until their separate OAuth/developer registrations are finished. The default Supabase mail service has delivery/rate restrictions; configure a production sender before launch.
+- Email magic-link/code sessions. Apple’s App ID and native entitlement are registered, and the Apple provider is enabled for `com.moro.recipes`. Real Apple sign-in still requires testing with an Apple account on a signed device. Google UI and callback handling are implemented; its client credentials remain pending approval/creation. The default Supabase mail service has delivery/rate restrictions; configure a production sender before launch.
 - Explicit private cloud cookbook upload from recipe review. Gift creation also uploads the owner’s recipe, scans and notes. Local editing is preserved; refresh downloads new/shared recipes rather than overwriting owned local edits. This is manual backup, not conflict-resolving sync between editing devices.
 - Email-bound or first-recipient gift links, seven-day acceptance window, private text/audio greeting, recipient read-only recipes, owner revocation. `moro://gift?token=…` requires the app installed; universal links/web fallback are future work.
 - Recipe conversations with authenticated sending, photos on thank-you messages, ten-second refresh while open, and explicit retry for locally saved unsent messages. These are recipe participant conversations, not one-to-one private DMs.
@@ -46,7 +46,7 @@ Cloud project: `moro-recipes-20261017`; region `us-central1`. Import endpoint: `
 
 ## Still needed before release
 
-- Finish Apple bundle/capability registration and Google OAuth configuration after browser verification; test both on a real device.
+- Finish Google OAuth client configuration; test Google and native Apple sign-in end to end on a real device.
 - Designer’s seven actual cooking animation exports. Player integration exists; the instruction graphics are still marked placeholders.
 - Real-device scanner, microphone and audio interruption testing; handwritten multilingual fixtures beyond the printed OCR fixture.
 - Production mail sender, app privacy/account deletion flows, push notifications, background timer alerts, complete interface localization and universal invitation links.

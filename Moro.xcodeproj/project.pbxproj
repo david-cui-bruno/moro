@@ -120,6 +120,7 @@
 		CFB2178AB94B4FDFD93B34EB /* SharedGiftView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedGiftView.swift; sourceTree = "<group>"; };
 		DC5B36BAE8568A414A96AAF9 /* ConversationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationView.swift; sourceTree = "<group>"; };
 		E1EDCEBE108A1C3EC5E6546B /* FinishView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinishView.swift; sourceTree = "<group>"; };
+		E30479A14DD8E356C2A9DB5F /* Moro.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Moro.entitlements; sourceTree = "<group>"; };
 		E490E1582511505EA8E529DC /* FinishPhotoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinishPhotoView.swift; sourceTree = "<group>"; };
 		E740E72DC1C3FF5542750B15 /* GiftView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftView.swift; sourceTree = "<group>"; };
 		EA2C0C8C9B6FD242D11E08F8 /* ImportRecipeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportRecipeView.swift; sourceTree = "<group>"; };
@@ -327,6 +328,7 @@
 			isa = PBXGroup;
 			children = (
 				A4922120AE83992166F302CD /* Info.plist */,
+				E30479A14DD8E356C2A9DB5F /* Moro.entitlements */,
 				1FD4DA57384382C7E0DB64B2 /* App */,
 				06503B6C5AA25CD7C536D683 /* Design */,
 				45B5ADE436CC17848BEF5243 /* Features */,
@@ -596,6 +598,7 @@
 			baseConfigurationReference = AD6540E273D267E4B3BEDF40 /* Local.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Moro/Moro.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Moro/Info.plist;
@@ -690,6 +693,7 @@
 			baseConfigurationReference = AD6540E273D267E4B3BEDF40 /* Local.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Moro/Moro.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Moro/Info.plist;

@@ -46,6 +46,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.moro.recipes
+        CODE_SIGN_ENTITLEMENTS: Moro/Moro.entitlements
         GENERATE_INFOPLIST_FILE: false
   MoroTests:
     type: bundle.unit-test
