@@ -61,7 +61,7 @@ struct ImportRecipeView: View {
             for photo in photos {
                 if let data = try await photo.loadTransferable(type: Data.self) { pages.append(data) }
             }
-            let text = try await recognizer.recognize(images: pages)
+            let text = (try? await recognizer.recognize(images: pages)) ?? ""
             createDraft(text: text, images: pages)
         } catch { self.error = error.localizedDescription }
     }
@@ -70,8 +70,7 @@ struct ImportRecipeView: View {
         Task {
             busy = true
             defer { busy = false }
-            do { createDraft(text: try await recognizer.recognize(images: pages), images: pages) }
-            catch { self.error = error.localizedDescription }
+            createDraft(text: (try? await recognizer.recognize(images: pages)) ?? "", images: pages)
         }
     }
     private func scanFailed(_ message: String) { scanning = false; error = message }

@@ -7,43 +7,58 @@ Native SwiftUI implementation of the family recipe prototype. Separate from Side
 Requires Xcode 26.x (currently built with 26.5), iOS 18+, and XcodeGen.
 
 ```sh
+cp Config/Example.xcconfig Config/Local.xcconfig # fill public project settings
 xcodegen generate
 open Moro.xcodeproj
 ```
 
-Select the Moro scheme and an iPhone simulator, then Run. For a physical iPhone, select your signing team. Bundle identifier: `com.moro.recipes`. `project.yml` is the source for the generated Xcode project. Swift Package Manager resolves Lottie automatically.
+Select the Moro scheme and an iPhone simulator, then Run. For a physical iPhone, select your signing team. Bundle identifier: `com.moro.recipes`. `project.yml` is the source for the generated Xcode project. Swift Package Manager resolves Lottie and Supabase automatically. Local.xcconfig is ignored; the app never contains a service-role key or Google credentials.
 
 ## Working in this first build
 
 - Cookbook with Moro seal, Young Serif titles, paper illustration, search and native tabs.
 - Recipe card with Recipe / Ingredients / Tools sections, save state and editing.
-- Sample envelope gift opens the recipe. No fabricated voice recording.
+- Sample envelope gift opens the recipe. No fabricated voice recording; real messages can be recorded.
 - Seven-step tomato egg cooking flow; timer start/pause and navigation; optional family note.
 - Lottie-ready stage: add `tomato-egg-step-1.json` through `tomato-egg-step-7.json` and referenced images to app resources. Missing animations display clearly identified SF Symbol placeholders. Reduced Motion shows the initial pose. No cooking motion has been authored yet.
-- Finish photo selection, native share sheet, thank-you saved locally with its photo.
-- Recipe-specific local conversation records.
+- Finish photo selection, native share sheet, thank-you saved locally with its photo, and sent when signed in.
+- Recipe-specific conversation records, with cloud sending after sign-in.
 - VisionKit multi-page camera scanner on supported devices; PhotosPicker imports up to ten pages.
 - Apple Vision accurate OCR requests English, simplified Chinese, and traditional Chinese where supported by the installed OS. Original scan and transcription are retained.
-- Editable recipe review with manually arranged ingredients/tools/steps and recoverable drafts.
+- Editable recipe review with AI organization, manually editable ingredients/tools/steps, and recoverable drafts.
 - SwiftData storage persists recipes, original scans, drafts, messages and photos on this device.
 
 The fixed recipe/cooking layout uses an adaptive scrolling fallback when content or accessibility text cannot fit. Camera scanning needs a real supported device; simulator testing uses photo import.
 
-## Not connected yet
+## Connected cloud features
 
-- Supabase accounts, storage, access policies, remote messaging and family invitations.
-- Vertex Gemini structuring, cloud handwriting fallback and translation. The current importer is actual on-device OCR plus manual review, not AI organization.
-- Real greeting/step voice recording and playback.
-- Authored cooking animations; background timer notifications; import progress recovery after process termination.
-- Full app localization. Chinese recipe content is preserved, but interface strings are currently English.
+- Separate Moro Supabase project (`fwvkibymioaqxjzrbugp`) in the framewise Free organization. No Sidequest project changes.
+- Email magic-link/code sessions. Google/Apple UI and callback handling are implemented, but providers stay hidden until their separate OAuth/developer registrations are finished. The default Supabase mail service has delivery/rate restrictions; configure a production sender before launch.
+- Explicit private cloud cookbook upload from recipe review. Gift creation also uploads the owner’s recipe, scans and notes. Local editing is preserved; refresh downloads new/shared recipes rather than overwriting owned local edits. This is manual backup, not conflict-resolving sync between editing devices.
+- Email-bound or first-recipient gift links, seven-day acceptance window, private text/audio greeting, recipient read-only recipes, owner revocation. `moro://gift?token=…` requires the app installed; universal links/web fallback are future work.
+- Recipe conversations with authenticated sending, photos on thank-you messages, ten-second refresh while open, and explicit retry for locally saved unsent messages. These are recipe participant conversations, not one-to-one private DMs.
+- AAC voice recording/playback: 15-second gift/recipe introductions and up to 60 seconds per cooking step. Changing steps clears their recordings to prevent mismatches. Real-device microphone/audio-route testing remains necessary.
+- Cloud Run + Vertex Gemini organization of original text/images, with optional separate English / simplified Chinese / traditional Chinese translation and uncertainty warnings. Original scans survive OCR failures. User review is required.
+- Server checks Supabase sessions before calling Vertex; 20 imports per user/day and 100 total/day, max one service instance. These are usage controls, not a dollar billing cap. Credit coverage has not been verified.
+- Private storage, row access rules, expiring single-recipient invitations and verified-email binding live in `supabase/migrations/`. Private uploads use zero cache lifetime; downloads use a fresh cache nonce. Revocation blocks fresh reads and removes shared local recipes on refresh; it cannot erase copies someone already downloaded.
 
-No credentials are embedded, no cloud requests are made, and local messages are labeled as previews. Cloud processing approval has been recorded in the planning conversation, but provisioning and data transfer are separate implementation work. Do not reuse the Sidequest project, auth registration, or database silently.
+Cloud project: `moro-recipes-20261017`; region `us-central1`. Import endpoint: `https://moro-importer-978814153641.us-central1.run.app`. It exposes health publicly and requires a valid app session for `/organize`. Runtime uses a dedicated Vertex service account without downloaded keys. [Cloud Run public endpoint guidance](https://docs.cloud.google.com/run/docs/authenticating/public) explains the invoker-check setting used with domain-restricted organizations.
+
+## Still needed before release
+
+- Finish Apple bundle/capability registration and Google OAuth configuration after browser verification; test both on a real device.
+- Designer’s seven actual cooking animation exports. Player integration exists; the instruction graphics are still marked placeholders.
+- Real-device scanner, microphone and audio interruption testing; handwritten multilingual fixtures beyond the printed OCR fixture.
+- Production mail sender, app privacy/account deletion flows, push notifications, background timer alerts, complete interface localization and universal invitation links.
+- Durable background upload/retry, cross-device editing conflict handling and automatic orphan-media cleanup. This is a development build, not an App Store-ready release.
 
 ## Checks
 
 Four Swift Testing checks cover timer reset behavior, Chinese step preservation, local draft/source persistence, and actual Vision OCR of a generated printed fixture.
 
 Maestro flows in `.maestro/` cover recipe sections, seven-step cooking, pause/resume timer, thank-you keyboard/save behavior, bilingual photo import, and draft persistence after relaunch. They preserve existing app data; import runs can add test drafts.
+
+Live backend checks: `node --test server/index.test.mjs` (six checks), `python3 scripts/security_smoke.py` (three-account RLS, private media and revocation), and `python3 scripts/import_smoke.py` (synthetic live Vertex import + rejected invalid session). Python cloud scripts require the ignored local provisioning secret file. They create only isolated synthetic accounts and remove them afterward. `.maestro/cloud-import.yaml` requires a signed-in test account and verifies native organization and upload. Do not run it against private source material.
 
 ## Design and media
 

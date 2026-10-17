@@ -15,6 +15,16 @@ final class Recipe {
     var isSample: Bool
     var isDraft: Bool
     var saved: Bool
+    var remoteID: String? = nil
+    var cloudOwnerID: String? = nil
+    var cloudAccountID: String? = nil
+    var sourceLanguage: String = ""
+    var warningText: String = ""
+    var translatedText: String = ""
+    var cloudSourcePaths: [String] = []
+    @Attribute(.externalStorage) var noteAudio: Data? = nil
+    var stepAudio: [String: Data] = [:]
+    var cloudAudioPaths: [String: String] = [:]
 
     init(title: String, author: String = "You", ingredients: String = "", equipment: String = "", method: String = "", originalText: String = "", sourceImages: [Data] = [], isSample: Bool = false, isDraft: Bool = false) {
         self.id = UUID()

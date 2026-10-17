@@ -1,0 +1,4 @@
+// Copy to Local.xcconfig. Only public app configuration belongs here.
+SUPABASE_URL = https:/$()/YOUR_PROJECT.supabase.co
+SUPABASE_ANON_KEY = YOUR_PUBLIC_ANON_KEY
+IMPORT_API_URL = https:/$()/YOUR_CLOUD_RUN_HOST

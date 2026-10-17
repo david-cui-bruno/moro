@@ -20,7 +20,9 @@ struct RecipeOverviewContent: View {
             case .recipe:
                 Text(recipe.isSample ? "Soft eggs, saucy tomatoes.\nSpoon over warm rice." : "Your family recipe, kept in your kitchen.")
                     .font(.body).lineSpacing(5)
-                if recipe.isSample {
+                if let audio = recipe.noteAudio {
+                    AudioNotePlayer(data: audio, title: "A message from \(recipe.author)")
+                } else if recipe.isSample {
                     Label("Mom’s recording hasn’t been added yet", systemImage: "waveform.circle")
                         .font(.subheadline).foregroundStyle(MoroTheme.muted).padding(.vertical, 15)
                 }

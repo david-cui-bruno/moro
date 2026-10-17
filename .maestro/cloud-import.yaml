@@ -1,0 +1,32 @@
+appId: com.moro.recipes
+name: Signed-in cloud recipe organization
+# Requires a signed-in synthetic account. Uses only synthetic recipe text.
+---
+- launchApp
+- tapOn:
+    id: add-recipe
+- tapOn:
+    id: type-recipe
+- tapOn:
+    id: source-text
+- inputText: 'Tomato eggs. Ingredients: 2 tomatoes, 3 eggs, a pinch of salt. Beat eggs. Scramble eggs and set aside. Cook tomatoes until soft. Mix eggs and tomatoes.'
+- tapOn: Done
+- scrollUntilVisible:
+    element: Organize recipe
+    direction: DOWN
+- tapOn: Organize recipe
+- extendedWaitUntil:
+    visible:
+      id: save-recipe
+      enabled: true
+    timeout: 120000
+- scrollUntilVisible:
+    element: Save to your cloud cookbook
+    direction: DOWN
+- tapOn: Save to your cloud cookbook
+- extendedWaitUntil:
+    visible: Save to your cloud cookbook
+    timeout: 15000
+- tapOn:
+    id: save-recipe
+- assertVisible: All recipes

@@ -2,12 +2,13 @@ import SwiftUI
 import SwiftData
 
 struct CookbookView: View {
+    @Environment(CloudStore.self) private var cloud
     @Query(sort: \Recipe.createdAt) private var recipes: [Recipe]
     @State private var search = ""
     @State private var showImport = false
     @State private var showGift = false
     var matching: [Recipe] {
-        recipes.filter { !$0.isDraft && (search.isEmpty || $0.title.localizedStandardContains(search)) }
+        recipes.filter { ($0.cloudAccountID == nil || $0.cloudAccountID == cloud.userID?.uuidString) && !$0.isDraft && (search.isEmpty || $0.title.localizedStandardContains(search)) }
     }
     var body: some View {
         NavigationStack {
@@ -38,7 +39,7 @@ struct CookbookView: View {
                     }
                     if recipes.contains(where: \.isDraft) {
                         Text("Drafts").font(.headline).padding(.horizontal, 24)
-                        ForEach(recipes.filter(\.isDraft)) { draft in
+                        ForEach(recipes.filter { $0.isDraft && ($0.cloudAccountID == nil || $0.cloudAccountID == cloud.userID?.uuidString) }) { draft in
                             NavigationLink(value: draft.id) { Label(draft.title, systemImage: "doc.text").padding(.horizontal, 24) }
                         }
                     }

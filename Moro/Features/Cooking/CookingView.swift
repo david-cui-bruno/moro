@@ -18,8 +18,8 @@ struct CookingView: View {
                     .labelStyle(.iconOnly).frame(width: 44, height: 44)
             }.padding(.horizontal, 20)
             ViewThatFits(in: .vertical) {
-                CookingStepContent(step: current, hasFamilyNote: recipe.isSample, session: session, showNote: $showNote)
-                ScrollView { CookingStepContent(step: current, hasFamilyNote: recipe.isSample, session: session, showNote: $showNote) }
+                CookingStepContent(step: current, hasFamilyNote: recipe.isSample, audio: recipe.stepAudio[String(session.index)], session: session, showNote: $showNote)
+                ScrollView { CookingStepContent(step: current, hasFamilyNote: recipe.isSample, audio: recipe.stepAudio[String(session.index)], session: session, showNote: $showNote) }
             }
             Spacer(minLength: 0)
             HStack {

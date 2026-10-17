@@ -4,3 +4,9 @@ build/
 xcuserdata/
 .env*
 Config/Local.xcconfig
+.secrets/
+supabase/.temp/
+*.xcconfig.local
+
+__pycache__/
+*.pyc

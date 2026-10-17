@@ -10,6 +10,9 @@ settings:
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: R45248279P
 packages:
+  Supabase:
+    url: https://github.com/supabase/supabase-swift.git
+    from: 2.0.0
   Lottie:
     url: https://github.com/airbnb/lottie-ios.git
     from: 4.6.1
@@ -18,7 +21,12 @@ targets:
     type: application
     platform: iOS
     sources: [Moro]
+    configFiles:
+      Debug: Config/Local.xcconfig
+      Release: Config/Local.xcconfig
     dependencies:
+      - package: Supabase
+        product: Supabase
       - package: Lottie
         product: Lottie
     info:
@@ -26,6 +34,11 @@ targets:
       properties:
         CFBundleDisplayName: Moro
         UILaunchScreen: {}
+        SupabaseURL: $(SUPABASE_URL)
+        SupabaseAnonKey: $(SUPABASE_ANON_KEY)
+        ImportAPIURL: $(IMPORT_API_URL)
+        CFBundleURLTypes:
+          - CFBundleURLSchemes: [moro]
         UIAppFonts: [YoungSerif-Regular.ttf]
         NSCameraUsageDescription: Scan a family recipe or photograph the dish you cooked.
         NSMicrophoneUsageDescription: Record a personal greeting or a recipe note.

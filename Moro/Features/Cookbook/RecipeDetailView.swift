@@ -3,6 +3,8 @@ import SwiftUI
 struct RecipeDetailView: View {
     @Bindable var recipe: Recipe
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(CloudStore.self) private var cloud
+    @State private var sharing = false
     @State private var section = RecipeSection.recipe
     @State private var cooking = false
     @State private var message = false
@@ -29,9 +31,13 @@ struct RecipeDetailView: View {
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button(recipe.saved ? "Unsave recipe" : "Save recipe", systemImage: recipe.saved ? "bookmark.fill" : "bookmark") { recipe.saved.toggle() }
-                Button("Edit recipe", systemImage: "square.and.pencil") { editing = true }
+                if recipe.cloudOwnerID == nil || recipe.cloudOwnerID == cloud.userID?.uuidString {
+                    Button("Edit recipe", systemImage: "square.and.pencil") { editing = true }
+                    Button("Gift recipe", systemImage: "gift") { sharing = true }
+                }
             }
         }
+        .sheet(isPresented: $sharing) { ShareRecipeView(recipe: recipe) }
         .fullScreenCover(isPresented: $cooking) { CookingView(recipe: recipe) }
         .sheet(isPresented: $message) { NavigationStack { ConversationView(recipe: recipe) } }
         .sheet(isPresented: $editing) { NavigationStack { ImportReviewView(recipe: recipe) } }

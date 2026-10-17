@@ -3,6 +3,7 @@ import SwiftUI
 struct CookingStepContent: View {
     let step: CookingStep
     var hasFamilyNote = false
+    var audio: Data? = nil
     @Bindable var session: CookingSession
     @Binding var showNote: Bool
     var body: some View {
@@ -20,6 +21,7 @@ struct CookingStepContent: View {
             } else {
                 Text(step.instruction).multilineTextAlignment(.center).lineSpacing(5)
             }
+            if let audio { AudioNotePlayer(data: audio, title: "Family guidance") }
             if step.duration > 0 {
                 Button(action: toggleTimer) {
                     HStack(spacing: 20) {

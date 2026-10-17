@@ -10,37 +10,55 @@
 		0221D8471D2A16F80FD451D8 /* InboxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3CC45CC1A977A26697DE859 /* InboxView.swift */; };
 		02305CE144A73F9B36F9BFAB /* RecipeOverviewContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763A6623FBCC5030A77D648D /* RecipeOverviewContent.swift */; };
 		04C4DE2F44059EB66A9B6C2A /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29C37C8F2A5D8178B72176C /* ProfileView.swift */; };
+		071DBDD7F349128CDA0DD55B /* ImportOrganizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E754CABD2601778D5182222 /* ImportOrganizer.swift */; };
+		095BB42330BF580D8357A613 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = C196AC2957635BF51245062B /* Lottie */; };
 		0B22D8DB880BFE2239826A91 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 23282B9D9024756D47CDD3C9 /* Assets.xcassets */; };
 		10317BD5FF38D484EDBC6050 /* ConversationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC5B36BAE8568A414A96AAF9 /* ConversationView.swift */; };
 		1E9A48006BAA68BF6629F487 /* MoroApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88FDBF6FAC8007F289715F1A /* MoroApp.swift */; };
-		1FFB4A2344395653F145AFA5 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = C196AC2957635BF51245062B /* Lottie */; };
+		1FFB4A2344395653F145AFA5 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 6FC3E9A2726E62AB6C856DC4 /* Supabase */; };
 		21BA61AD8D94B7AA14BBDAB4 /* RecipeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FE7CAD2C542C9A3B18844FA /* RecipeSection.swift */; };
 		21E60E2ECF276A0C5B577BDA /* CookbookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E2C417AF81C4E8CF91F7652 /* CookbookView.swift */; };
+		31C579A5B76454F185C1FED9 /* RecipeGift.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF39095B107A666962C88D9C /* RecipeGift.swift */; };
+		3642D15D06EF884A31DB794C /* AcceptGiftView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87BA4D03293CD64E795ED52E /* AcceptGiftView.swift */; };
+		3F62F0B03A3F98F4E8E2D886 /* CreatedGift.swift in Sources */ = {isa = PBXBuildFile; fileRef = 546BB6A406A9A74E2C9F3187 /* CreatedGift.swift */; };
+		40BDC9E20A0DFC4FF36A7D56 /* CloudStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81C23FBE3D89E6391393A62D /* CloudStore.swift */; };
+		4259DEB5AE77358263A34A26 /* AccountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 750CBB2C5CA0C8DFA3CD8F16 /* AccountView.swift */; };
 		4EAE900CE6D7DD09E49C9E50 /* InstructionStageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C057F94FABD0EC3A9B9CAA90 /* InstructionStageView.swift */; };
 		4FDA78982226B1802AE129A1 /* MoroPrimaryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFF5EE32AC8BE49AB3A3902C /* MoroPrimaryButton.swift */; };
 		56CBD17BF3DF2569599B2319 /* FinishPhotoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E490E1582511505EA8E529DC /* FinishPhotoView.swift */; };
 		5ACFF0EE9223EF73367D6304 /* ImportRecipeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA2C0C8C9B6FD242D11E08F8 /* ImportRecipeView.swift */; };
 		64E9DE0B3E93B38D08123CF1 /* CookingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 121486C30B26707343D56C44 /* CookingSession.swift */; };
 		66771286844028583854D2C3 /* MoroTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0860D970EC71BAC53F255AC7 /* MoroTheme.swift */; };
+		733A3B06779999504EA74404 /* RecipePayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE7DC2AB30B23499467F31DF /* RecipePayload.swift */; };
 		74C084D308E05FDC555EDBDF /* CookingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 077763BB08D3DDFE80B8C626 /* CookingView.swift */; };
 		888D9F8C5E606601067239C9 /* CookingStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = 731789C5294B9AB29A4041A7 /* CookingStep.swift */; };
 		8F5ECDCD4A2EA82B29C84F8F /* FamilyMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DAE0BFC54D0F699B1CFA797 /* FamilyMessage.swift */; };
 		8FFCCEC7B8663A74BAADD804 /* YoungSerif-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 77C29DD360735763487B111C /* YoungSerif-Regular.ttf */; };
+		90B85E0D036E87FA10872E99 /* CloudError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E73EBBB154C9D5E5BFAF699 /* CloudError.swift */; };
 		9F6A2A4D0A2BDC498475A757 /* ImportReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BA6E3581BDF9FE46B4117D8 /* ImportReviewView.swift */; };
 		A08187746DA02FBD5DBB38CB /* TextRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CCA2356F2DA1970E9780969 /* TextRecognizer.swift */; };
 		ADADE3FE02854790E707D7EE /* MoroTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E0B81FE0BD3C286D932A776 /* MoroTests.swift */; };
+		B053865E3C842DE68F0509C3 /* AudioNoteControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DF9035A91CFF77CAF886E3D /* AudioNoteControl.swift */; };
+		B13EE35211B6851B485EFEB5 /* AudioNoteSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A80D6E26A0D18FB0F901DB89 /* AudioNoteSession.swift */; };
 		B2DC6C33C1B729EEB146CBA1 /* Recipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 433DFC0308860FEFDC4039FA /* Recipe.swift */; };
 		B2DEEE68665D82FDA0E12A4F /* AppTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4855FF4CE4F1009958099DBF /* AppTab.swift */; };
 		B32E9D9236DE9797B14CED79 /* CookingStepContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20E63B5E7880AFECC2248ED /* CookingStepContent.swift */; };
+		BA6E708D77A494DCDC6512AC /* RemoteRecipeRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 707E3E377269313BA61F5F70 /* RemoteRecipeRow.swift */; };
+		BEB86009BE3716C3B227812C /* AudioNotePlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37A8878CBE95CB56880AE6DC /* AudioNotePlayer.swift */; };
+		C011335E003C12BFED722359 /* OptionalAsync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DEF2B4003FD798DACA31BC7 /* OptionalAsync.swift */; };
 		C035DE88B4EB98E23A0C8E25 /* RecipeCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C83AE7690736F2E13196C19 /* RecipeCardView.swift */; };
 		C3111C95B6B984F276306974 /* RecipeLinesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3F549A42E46129AED9053D7 /* RecipeLinesView.swift */; };
 		C376EEBFA1F6888FBECBBE05 /* GiftView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E740E72DC1C3FF5542750B15 /* GiftView.swift */; };
 		C5E30AB419E13768482DA7B9 /* DocumentScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 375BA7431094D2FB253039D4 /* DocumentScanner.swift */; };
+		C64A97CAA8210129AC4A3017 /* RemoteMessageRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00ED864DE1E0FCF693ECD430 /* RemoteMessageRow.swift */; };
+		E808535A6F3964C6BE85033C /* AppleNonce.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967904D5FA5E0D761E60B00C /* AppleNonce.swift */; };
 		E91A70C865D0D02DD1A32D4D /* RecipeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A38BDB84862550B6753795D /* RecipeDetailView.swift */; };
+		EE1FFB82FB939AD3A55C1322 /* SharedGiftView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFB2178AB94B4FDFD93B34EB /* SharedGiftView.swift */; };
 		F4232A16A87560F782DBB4E5 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DEC9579B2DBAA466A49C848 /* RootView.swift */; };
 		F4535993C22B3323FE21B549 /* FinishView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1EDCEBE108A1C3EC5E6546B /* FinishView.swift */; };
 		F5464AD84CF04449DD6FFAAB /* FONT-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9F264896B25FB7B686677C7B /* FONT-LICENSE.txt */; };
 		FC0BB5D3EAB8EB31B595A15C /* ScannerCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A483004851840706AFF29C02 /* ScannerCoordinator.swift */; };
+		FF6BB4DDD3B766A7CE05EA44 /* ShareRecipeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F126834C9D1754AC1DECDB96 /* ShareRecipeView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -54,41 +72,59 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		00ED864DE1E0FCF693ECD430 /* RemoteMessageRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteMessageRow.swift; sourceTree = "<group>"; };
 		077763BB08D3DDFE80B8C626 /* CookingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookingView.swift; sourceTree = "<group>"; };
 		0860D970EC71BAC53F255AC7 /* MoroTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoroTheme.swift; sourceTree = "<group>"; };
+		0DEF2B4003FD798DACA31BC7 /* OptionalAsync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionalAsync.swift; sourceTree = "<group>"; };
 		0E2C417AF81C4E8CF91F7652 /* CookbookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookbookView.swift; sourceTree = "<group>"; };
 		121486C30B26707343D56C44 /* CookingSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookingSession.swift; sourceTree = "<group>"; };
 		16400CA2C29DC20DBFF59CA3 /* Moro.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Moro.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		23282B9D9024756D47CDD3C9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2E0B81FE0BD3C286D932A776 /* MoroTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoroTests.swift; sourceTree = "<group>"; };
+		2E754CABD2601778D5182222 /* ImportOrganizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportOrganizer.swift; sourceTree = "<group>"; };
 		375BA7431094D2FB253039D4 /* DocumentScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentScanner.swift; sourceTree = "<group>"; };
+		37A8878CBE95CB56880AE6DC /* AudioNotePlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioNotePlayer.swift; sourceTree = "<group>"; };
 		3C83AE7690736F2E13196C19 /* RecipeCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeCardView.swift; sourceTree = "<group>"; };
 		3CCA2356F2DA1970E9780969 /* TextRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextRecognizer.swift; sourceTree = "<group>"; };
 		3DAE0BFC54D0F699B1CFA797 /* FamilyMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyMessage.swift; sourceTree = "<group>"; };
 		433DFC0308860FEFDC4039FA /* Recipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recipe.swift; sourceTree = "<group>"; };
 		4855FF4CE4F1009958099DBF /* AppTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTab.swift; sourceTree = "<group>"; };
 		4DB123B196A06A88C264D045 /* MoroTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MoroTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		546BB6A406A9A74E2C9F3187 /* CreatedGift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreatedGift.swift; sourceTree = "<group>"; };
 		5BA6E3581BDF9FE46B4117D8 /* ImportReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportReviewView.swift; sourceTree = "<group>"; };
+		6DF9035A91CFF77CAF886E3D /* AudioNoteControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioNoteControl.swift; sourceTree = "<group>"; };
+		707E3E377269313BA61F5F70 /* RemoteRecipeRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteRecipeRow.swift; sourceTree = "<group>"; };
 		731789C5294B9AB29A4041A7 /* CookingStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookingStep.swift; sourceTree = "<group>"; };
+		750CBB2C5CA0C8DFA3CD8F16 /* AccountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountView.swift; sourceTree = "<group>"; };
 		763A6623FBCC5030A77D648D /* RecipeOverviewContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeOverviewContent.swift; sourceTree = "<group>"; };
 		77C29DD360735763487B111C /* YoungSerif-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "YoungSerif-Regular.ttf"; sourceTree = "<group>"; };
+		7E73EBBB154C9D5E5BFAF699 /* CloudError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudError.swift; sourceTree = "<group>"; };
+		81C23FBE3D89E6391393A62D /* CloudStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudStore.swift; sourceTree = "<group>"; };
+		87BA4D03293CD64E795ED52E /* AcceptGiftView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcceptGiftView.swift; sourceTree = "<group>"; };
 		88FDBF6FAC8007F289715F1A /* MoroApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoroApp.swift; sourceTree = "<group>"; };
 		8A38BDB84862550B6753795D /* RecipeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeDetailView.swift; sourceTree = "<group>"; };
 		8DEC9579B2DBAA466A49C848 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		967904D5FA5E0D761E60B00C /* AppleNonce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleNonce.swift; sourceTree = "<group>"; };
 		9F264896B25FB7B686677C7B /* FONT-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "FONT-LICENSE.txt"; sourceTree = "<group>"; };
 		9FE7CAD2C542C9A3B18844FA /* RecipeSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeSection.swift; sourceTree = "<group>"; };
 		A20E63B5E7880AFECC2248ED /* CookingStepContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookingStepContent.swift; sourceTree = "<group>"; };
 		A3CC45CC1A977A26697DE859 /* InboxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InboxView.swift; sourceTree = "<group>"; };
 		A483004851840706AFF29C02 /* ScannerCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerCoordinator.swift; sourceTree = "<group>"; };
 		A4922120AE83992166F302CD /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A80D6E26A0D18FB0F901DB89 /* AudioNoteSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioNoteSession.swift; sourceTree = "<group>"; };
+		AD6540E273D267E4B3BEDF40 /* Local.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Local.xcconfig; sourceTree = "<group>"; };
 		B29C37C8F2A5D8178B72176C /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		BF39095B107A666962C88D9C /* RecipeGift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeGift.swift; sourceTree = "<group>"; };
 		C057F94FABD0EC3A9B9CAA90 /* InstructionStageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstructionStageView.swift; sourceTree = "<group>"; };
 		C3F549A42E46129AED9053D7 /* RecipeLinesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeLinesView.swift; sourceTree = "<group>"; };
+		CFB2178AB94B4FDFD93B34EB /* SharedGiftView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedGiftView.swift; sourceTree = "<group>"; };
 		DC5B36BAE8568A414A96AAF9 /* ConversationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationView.swift; sourceTree = "<group>"; };
 		E1EDCEBE108A1C3EC5E6546B /* FinishView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinishView.swift; sourceTree = "<group>"; };
 		E490E1582511505EA8E529DC /* FinishPhotoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinishPhotoView.swift; sourceTree = "<group>"; };
 		E740E72DC1C3FF5542750B15 /* GiftView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GiftView.swift; sourceTree = "<group>"; };
 		EA2C0C8C9B6FD242D11E08F8 /* ImportRecipeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportRecipeView.swift; sourceTree = "<group>"; };
+		EE7DC2AB30B23499467F31DF /* RecipePayload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipePayload.swift; sourceTree = "<group>"; };
+		F126834C9D1754AC1DECDB96 /* ShareRecipeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareRecipeView.swift; sourceTree = "<group>"; };
 		FFF5EE32AC8BE49AB3A3902C /* MoroPrimaryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoroPrimaryButton.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -97,7 +133,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1FFB4A2344395653F145AFA5 /* Lottie in Frameworks */,
+				1FFB4A2344395653F145AFA5 /* Supabase in Frameworks */,
+				095BB42330BF580D8357A613 /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -107,6 +144,8 @@
 		06503B6C5AA25CD7C536D683 /* Design */ = {
 			isa = PBXGroup;
 			children = (
+				6DF9035A91CFF77CAF886E3D /* AudioNoteControl.swift */,
+				37A8878CBE95CB56880AE6DC /* AudioNotePlayer.swift */,
 				FFF5EE32AC8BE49AB3A3902C /* MoroPrimaryButton.swift */,
 				0860D970EC71BAC53F255AC7 /* MoroTheme.swift */,
 			);
@@ -139,11 +178,13 @@
 		45B5ADE436CC17848BEF5243 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				C887951461A45DE495B08979 /* Account */,
 				C2DB027B1C0A4993E9D54753 /* Cookbook */,
 				2101C899D165B1C7F4E73BF4 /* Cooking */,
 				93826EBBECA07C9663B31982 /* Gifts */,
 				CF689221C26FF861F18455D0 /* Import */,
 				F3520764355C75D36796486B /* Inbox */,
+				FB542E50C4C3B539C2A8532B /* Sharing */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -155,6 +196,14 @@
 				4DB123B196A06A88C264D045 /* MoroTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		5B84DB6D8D161A63A63FEEE9 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				AD6540E273D267E4B3BEDF40 /* Local.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 		6C65004459CB96275C58C131 /* Resources */ = {
@@ -186,6 +235,7 @@
 		9C805B60CE560F08FF6B9AE9 = {
 			isa = PBXGroup;
 			children = (
+				5B84DB6D8D161A63A63FEEE9 /* Config */,
 				FDD8E26E7B7D719D2C339C2F /* Moro */,
 				8766B676B9ED7D33A2B5DBEA /* MoroTests */,
 				4B32C51A77528504565337E0 /* Products */,
@@ -195,6 +245,12 @@
 		B0E2268CC257A91080658718 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				967904D5FA5E0D761E60B00C /* AppleNonce.swift */,
+				A80D6E26A0D18FB0F901DB89 /* AudioNoteSession.swift */,
+				7E73EBBB154C9D5E5BFAF699 /* CloudError.swift */,
+				81C23FBE3D89E6391393A62D /* CloudStore.swift */,
+				2E754CABD2601778D5182222 /* ImportOrganizer.swift */,
+				0DEF2B4003FD798DACA31BC7 /* OptionalAsync.swift */,
 				3CCA2356F2DA1970E9780969 /* TextRecognizer.swift */,
 			);
 			path = Services;
@@ -213,6 +269,14 @@
 			path = Cookbook;
 			sourceTree = "<group>";
 		};
+		C887951461A45DE495B08979 /* Account */ = {
+			isa = PBXGroup;
+			children = (
+				750CBB2C5CA0C8DFA3CD8F16 /* AccountView.swift */,
+			);
+			path = Account;
+			sourceTree = "<group>";
+		};
 		CF689221C26FF861F18455D0 /* Import */ = {
 			isa = PBXGroup;
 			children = (
@@ -228,8 +292,13 @@
 			isa = PBXGroup;
 			children = (
 				731789C5294B9AB29A4041A7 /* CookingStep.swift */,
+				546BB6A406A9A74E2C9F3187 /* CreatedGift.swift */,
 				3DAE0BFC54D0F699B1CFA797 /* FamilyMessage.swift */,
 				433DFC0308860FEFDC4039FA /* Recipe.swift */,
+				BF39095B107A666962C88D9C /* RecipeGift.swift */,
+				EE7DC2AB30B23499467F31DF /* RecipePayload.swift */,
+				00ED864DE1E0FCF693ECD430 /* RemoteMessageRow.swift */,
+				707E3E377269313BA61F5F70 /* RemoteRecipeRow.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -242,6 +311,16 @@
 				B29C37C8F2A5D8178B72176C /* ProfileView.swift */,
 			);
 			path = Inbox;
+			sourceTree = "<group>";
+		};
+		FB542E50C4C3B539C2A8532B /* Sharing */ = {
+			isa = PBXGroup;
+			children = (
+				87BA4D03293CD64E795ED52E /* AcceptGiftView.swift */,
+				CFB2178AB94B4FDFD93B34EB /* SharedGiftView.swift */,
+				F126834C9D1754AC1DECDB96 /* ShareRecipeView.swift */,
+			);
+			path = Sharing;
 			sourceTree = "<group>";
 		};
 		FDD8E26E7B7D719D2C339C2F /* Moro */ = {
@@ -293,6 +372,7 @@
 			);
 			name = Moro;
 			packageProductDependencies = (
+				6FC3E9A2726E62AB6C856DC4 /* Supabase */,
 				C196AC2957635BF51245062B /* Lottie */,
 			);
 			productName = Moro;
@@ -330,6 +410,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				5928934D4243E3983906FFEA /* XCRemoteSwiftPackageReference "lottie-ios" */,
+				22E2206BE2A8A2372681ACC6 /* XCRemoteSwiftPackageReference "supabase-swift" */,
 			);
 			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
@@ -367,18 +448,28 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3642D15D06EF884A31DB794C /* AcceptGiftView.swift in Sources */,
+				4259DEB5AE77358263A34A26 /* AccountView.swift in Sources */,
 				B2DEEE68665D82FDA0E12A4F /* AppTab.swift in Sources */,
+				E808535A6F3964C6BE85033C /* AppleNonce.swift in Sources */,
+				B053865E3C842DE68F0509C3 /* AudioNoteControl.swift in Sources */,
+				BEB86009BE3716C3B227812C /* AudioNotePlayer.swift in Sources */,
+				B13EE35211B6851B485EFEB5 /* AudioNoteSession.swift in Sources */,
+				90B85E0D036E87FA10872E99 /* CloudError.swift in Sources */,
+				40BDC9E20A0DFC4FF36A7D56 /* CloudStore.swift in Sources */,
 				10317BD5FF38D484EDBC6050 /* ConversationView.swift in Sources */,
 				21E60E2ECF276A0C5B577BDA /* CookbookView.swift in Sources */,
 				64E9DE0B3E93B38D08123CF1 /* CookingSession.swift in Sources */,
 				888D9F8C5E606601067239C9 /* CookingStep.swift in Sources */,
 				B32E9D9236DE9797B14CED79 /* CookingStepContent.swift in Sources */,
 				74C084D308E05FDC555EDBDF /* CookingView.swift in Sources */,
+				3F62F0B03A3F98F4E8E2D886 /* CreatedGift.swift in Sources */,
 				C5E30AB419E13768482DA7B9 /* DocumentScanner.swift in Sources */,
 				8F5ECDCD4A2EA82B29C84F8F /* FamilyMessage.swift in Sources */,
 				56CBD17BF3DF2569599B2319 /* FinishPhotoView.swift in Sources */,
 				F4535993C22B3323FE21B549 /* FinishView.swift in Sources */,
 				C376EEBFA1F6888FBECBBE05 /* GiftView.swift in Sources */,
+				071DBDD7F349128CDA0DD55B /* ImportOrganizer.swift in Sources */,
 				5ACFF0EE9223EF73367D6304 /* ImportRecipeView.swift in Sources */,
 				9F6A2A4D0A2BDC498475A757 /* ImportReviewView.swift in Sources */,
 				0221D8471D2A16F80FD451D8 /* InboxView.swift in Sources */,
@@ -386,15 +477,22 @@
 				1E9A48006BAA68BF6629F487 /* MoroApp.swift in Sources */,
 				4FDA78982226B1802AE129A1 /* MoroPrimaryButton.swift in Sources */,
 				66771286844028583854D2C3 /* MoroTheme.swift in Sources */,
+				C011335E003C12BFED722359 /* OptionalAsync.swift in Sources */,
 				04C4DE2F44059EB66A9B6C2A /* ProfileView.swift in Sources */,
 				B2DC6C33C1B729EEB146CBA1 /* Recipe.swift in Sources */,
 				C035DE88B4EB98E23A0C8E25 /* RecipeCardView.swift in Sources */,
 				E91A70C865D0D02DD1A32D4D /* RecipeDetailView.swift in Sources */,
+				31C579A5B76454F185C1FED9 /* RecipeGift.swift in Sources */,
 				C3111C95B6B984F276306974 /* RecipeLinesView.swift in Sources */,
 				02305CE144A73F9B36F9BFAB /* RecipeOverviewContent.swift in Sources */,
+				733A3B06779999504EA74404 /* RecipePayload.swift in Sources */,
 				21BA61AD8D94B7AA14BBDAB4 /* RecipeSection.swift in Sources */,
+				C64A97CAA8210129AC4A3017 /* RemoteMessageRow.swift in Sources */,
+				BA6E708D77A494DCDC6512AC /* RemoteRecipeRow.swift in Sources */,
 				F4232A16A87560F782DBB4E5 /* RootView.swift in Sources */,
 				FC0BB5D3EAB8EB31B595A15C /* ScannerCoordinator.swift in Sources */,
+				FF6BB4DDD3B766A7CE05EA44 /* ShareRecipeView.swift in Sources */,
+				EE1FFB82FB939AD3A55C1322 /* SharedGiftView.swift in Sources */,
 				A08187746DA02FBD5DBB38CB /* TextRecognizer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -495,6 +593,7 @@
 		};
 		2122D6EC1AD606407C1FF657 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = AD6540E273D267E4B3BEDF40 /* Local.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -588,6 +687,7 @@
 		};
 		E99F02D35A90BF0F46F87912 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = AD6540E273D267E4B3BEDF40 /* Local.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -636,6 +736,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		22E2206BE2A8A2372681ACC6 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
 		5928934D4243E3983906FFEA /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/airbnb/lottie-ios.git";
@@ -647,6 +755,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		6FC3E9A2726E62AB6C856DC4 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 22E2206BE2A8A2372681ACC6 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
 		C196AC2957635BF51245062B /* Lottie */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 5928934D4243E3983906FFEA /* XCRemoteSwiftPackageReference "lottie-ios" */;

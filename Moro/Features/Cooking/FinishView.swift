@@ -6,6 +6,8 @@ struct FinishView: View {
     let recipe: Recipe
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
+    @Environment(CloudStore.self) private var cloud
+    @State private var sending = false
     @State private var selection: PhotosPickerItem?
     @State private var photo: Data?
     @State private var note = ""
@@ -28,8 +30,8 @@ struct FinishView: View {
                     }
                 }
                 Spacer()
-                Text("Saved on this iPhone. Family delivery isn’t connected yet.").font(.caption).foregroundStyle(MoroTheme.muted)
-                MoroPrimaryButton(title: "Keep thank-you", action: save)
+                Text(cloud.userID == nil ? "Saved on this iPhone. Sign in to send to family." : "Your photo and thank-you go to this recipe’s conversation.").font(.caption).foregroundStyle(MoroTheme.muted)
+                MoroPrimaryButton(title: cloud.userID == nil ? "Keep thank-you" : "Send thank-you", action: save).disabled(sending)
             }
             .padding(24).background(MoroTheme.paper)
             .toolbar {
@@ -46,7 +48,11 @@ struct FinishView: View {
         do { photo = try await selection.loadTransferable(type: Data.self) } catch { self.error = error.localizedDescription }
     }
     private func save() {
-        context.insert(FamilyMessage(recipeID: recipe.id, text: note.isEmpty ? "I made your recipe!" : note, photo: photo))
-        do { try context.save(); dismiss() } catch { self.error = error.localizedDescription }
+        let message = FamilyMessage(recipeID: recipe.id, text: note.isEmpty ? "I made your recipe!" : note, photo: photo)
+        context.insert(message)
+        do { try context.save() } catch { self.error = error.localizedDescription; return }
+        guard cloud.userID != nil else { dismiss(); return }
+        sending = true
+        Task { defer { sending = false }; do { try await cloud.send(message, recipe: recipe); try context.save(); dismiss() } catch { self.error = error.localizedDescription } }
     }
 }
